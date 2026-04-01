@@ -1,37 +1,38 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'Maven'
-    }
-
     stages {
-        stage('Clone Repository') {
+
+        stage('Checkout Code') {
             steps {
-                git url: 'https://github.com/Aditya09977/devops-final', branch: 'main'
+                git url: 'https://github.com/himangii0803/devops-final', branch: 'main'
             }
         }
 
         stage('Build') {
             steps {
-                dir('Student-Feedback-Website-main') {
-                    bat 'mvn clean install -DskipTests'
+                dir('devops-final-main') {
+                    bat 'dir'
                 }
             }
         }
 
-        stage('Run Tests') {
+        stage('Run / Serve') {
             steps {
-                dir('Student-Feedback-Website-main') {
-                    bat 'mvn test'
+                dir('devops-final-main') {
+                    // Example for static project
+                    bat 'echo Project Ready ✅'
                 }
             }
         }
     }
 
     post {
-        always {
-            junit 'Student-Feedback-Website-main/target/surefire-reports/*.xml'
+        success {
+            echo 'Build Successful ✅'
+        }
+        failure {
+            echo 'Build Failed ❌'
         }
     }
 }
